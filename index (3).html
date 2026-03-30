@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprawdź opcje wyjścia z długów — Kancelaria Nowacka & Górnicki</title>
+<meta name="description" content="Bezpłatna, anonimowa analiza Twojej sytuacji finansowej. Sprawdź w 2 minuty jakie masz opcje restrukturyzacji. Bez żargonu, bez zobowiązań.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================ */
+/* RESET & GLOBALS                              */
+/* ============================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ivory:       #FAF8F5;
+  --parchment:   #F2EDE6;
+  --mist:        #E8E4DF;
+  --slate:       #4A4A4A;
+  --graphite:    #2C2C2C;
+  --navy:        #1B365D;
+  --navy-deep:   #122442;
+  --navy-light:  #2A4A78;
+  --sage:        #6B8F71;
+  --sage-bg:     #eef5f0;
+  --amber:       #C4913C;
+  --amber-bg:    #fdf5ec;
+  --info-bg:     #edf1f8;
+
+  --shadow:    0 1px 3px rgba(27,54,93,.06), 0 6px 16px rgba(27,54,93,.04);
+  --shadow-lg: 0 4px 12px rgba(27,54,93,.08), 0 16px 40px rgba(27,54,93,.06);
+  --radius:    6px;
+  --radius-lg: 10px;
+
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'DM Sans', system-ui, sans-serif;
+  --transition: 0.25s cubic-bezier(.4,0,.2,1);
+}
+
+html{
+  font-size:16px;
+  scroll-behavior:smooth;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  scrollbar-gutter:stable;
+}
+
+::selection{background:#1B365D;color:#FAF8F5}
+*:focus:not(:focus-visible){outline:none}
+*:focus-visible{outline:2px solid #1B365D;outline-offset:2px}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18);border-radius:3px}
+
+body{
+  font-family:var(--ff-body);
+  color:var(--slate);
+  background:var(--ivory);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ============================================ */
+/* UTILITY                                      */
+/* ============================================ */
+.container{max-width:1152px;margin:0 auto;padding:0 20px}
+.container-prose{max-width:680px;margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* ============================================ */
+/* REVEAL ANIMATION                             */
+/* ============================================ */
+.reveal{
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .6s cubic-bezier(.25,.1,.25,1),
+             transform .6s cubic-bezier(.25,.1,.25,1);
+}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+.reveal-stagger>.reveal:nth-child(1){transition-delay:0s}
+.reveal-stagger>.reveal:nth-child(2){transition-delay:.1s}
+.reveal-stagger>.reveal:nth-child(3){transition-delay:.12s}
+.reveal-stagger>.reveal:nth-child(4){transition-delay:.2s}
+.reveal-stagger>.reveal:nth-child(5){transition-delay:.25s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+  .reveal{opacity:1;transform:none}
+}
+
+/* ============================================ */
+/* TOP BAR (logo only — lead magnet)            */
+/* ============================================ */
+.top-bar{
+  padding:16px 0;
+  background:var(--ivory);
+  border-bottom:1px solid rgba(27,54,93,.05);
+}
+.top-bar .container{display:flex;align-items:center}
+.logo{
+  font-family:var(--ff-display);
+  font-size:1.25rem;
+  font-weight:700;
+  color:var(--graphite);
+  letter-spacing:-.01em;
+  text-decoration:none;
+}
+.logo span{color:var(--navy)}
+
+/* ============================================ */
+/* HERO (Pattern A — Full-Bleed)                */
+/* ============================================ */
+.hero{
+  min-height:80vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:64px 20px;
+  background:var(--ivory);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(27,54,93,.03) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;max-width:640px;margin:0 auto}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--navy);background:rgba(27,54,93,.06);
+  padding:8px 16px;border-radius:24px;margin-bottom:32px;
+}
+.hero-badge svg{width:14px;height:14px;fill:var(--navy)}
+.hero h1{
+  font-family:var(--ff-display);
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:700;line-height:1.1;
+  color:var(--graphite);
+  margin-bottom:16px;letter-spacing:-.01em;
+}
+.hero h1 em{font-style:normal;color:var(--navy)}
+.hero-sub{
+  font-size:1.05rem;color:var(--slate);line-height:1.65;
+  max-width:520px;margin:0 auto 40px;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--ff-body);font-size:1rem;font-weight:600;
+  color:var(--ivory);background:var(--navy);
+  padding:16px 32px;border-radius:var(--radius);border:none;cursor:pointer;
+  box-shadow:0 2px 8px rgba(27,54,93,.2);
+  transition:all var(--transition);text-decoration:none;
+  min-height:48px;
+}
+.hero-cta:hover{background:var(--navy-deep);transform:translateY(-1px);box-shadow:0 4px 16px rgba(27,54,93,.25)}
+.hero-cta:active{transform:translateY(0)}
+.hero-cta svg{width:18px;height:18px;fill:currentColor;transition:transform var(--transition)}
+.hero-cta:hover svg{transform:translateX(3px)}
+
+.hero-trust{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:24px;
+  margin-top:48px;padding-top:32px;
+  border-top:1px solid rgba(27,54,93,.08);
+}
+.hero-trust-item{
+  display:flex;align-items:center;gap:8px;
+  font-size:.85rem;color:var(--slate);font-weight:400;
+}
+.hero-trust-item svg{width:16px;height:16px;fill:var(--navy);flex-shrink:0;opacity:.7}
+
+/* ============================================ */
+/* QUIZ SECTION                                 */
+/* ============================================ */
+.quiz-section{
+  padding:48px 20px 56px;
+  background:var(--parchment);
+}
+.quiz-wrap{max-width:560px;margin:0 auto}
+.quiz-header{text-align:center;margin-bottom:40px}
+.quiz-header h2{
+  font-family:var(--ff-display);font-size:clamp(1.5rem,3vw,2rem);font-weight:600;
+  color:var(--graphite);margin-bottom:8px;line-height:1.15;
+}
+.quiz-header p{font-size:.9rem;color:var(--slate)}
+
+/* PROGRESS BAR */
+.progress-wrap{margin-bottom:36px}
+.progress-label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--slate);margin-bottom:8px}
+.progress-track{height:4px;background:var(--mist);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:var(--navy);border-radius:2px;transition:width .4s ease}
+
+/* QUESTION */
+.question{display:none;animation:fadeUp .35s ease}
+.question.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.question-title{
+  font-family:var(--ff-display);font-size:1.2rem;font-weight:600;
+  color:var(--graphite);margin-bottom:24px;line-height:1.35;
+}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{
+  display:flex;align-items:center;gap:12px;
+  padding:16px;border:1.5px solid var(--mist);border-radius:var(--radius);
+  cursor:pointer;transition:all var(--transition);background:var(--ivory);
+  font-size:.95rem;color:var(--graphite);
+}
+.option:hover{border-color:var(--navy-light);background:rgba(27,54,93,.02)}
+.option.selected{border-color:var(--navy);background:rgba(27,54,93,.05);font-weight:600}
+.option .radio{
+  width:20px;height:20px;border-radius:50%;border:2px solid var(--mist);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);
+}
+.option.selected .radio{border-color:var(--navy);background:var(--navy)}
+.option.selected .radio::after{content:'';width:8px;height:8px;background:var(--ivory);border-radius:50%}
+
+/* CHECKBOX VARIANT */
+.option .check{
+  width:20px;height:20px;border-radius:4px;border:2px solid var(--mist);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);font-size:12px;color:var(--ivory);
+}
+.option.selected .check{border-color:var(--navy);background:var(--navy)}
+
+/* NAV BUTTONS */
+.quiz-nav{display:flex;gap:12px;margin-top:32px}
+.btn-back{
+  flex:0 0 auto;padding:12px 24px;border:2px solid var(--mist);
+  border-radius:var(--radius);background:transparent;color:var(--slate);
+  font-size:.9rem;font-weight:600;cursor:pointer;transition:all var(--transition);
+  font-family:var(--ff-body);min-height:48px;
+}
+.btn-back:hover{border-color:var(--navy);color:var(--navy)}
+.btn-next{
+  flex:1;padding:12px 24px;border:none;border-radius:var(--radius);
+  background:var(--navy);color:var(--ivory);font-size:.95rem;font-weight:600;
+  cursor:pointer;transition:all var(--transition);font-family:var(--ff-body);
+  opacity:.35;pointer-events:none;min-height:48px;
+}
+.btn-next.enabled{opacity:1;pointer-events:auto}
+.btn-next.enabled:hover{background:var(--navy-deep)}
+
+/* ============================================ */
+/* LEAD CAPTURE (after quiz)                    */
+/* ============================================ */
+.lead-capture{display:none;animation:fadeUp .4s ease}
+.lead-capture.active{display:block}
+.lead-icon{
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(27,54,93,.06);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;
+}
+.lead-icon svg{width:28px;height:28px;fill:var(--navy)}
+.lead-capture h2{
+  font-family:var(--ff-display);font-size:1.35rem;font-weight:600;
+  text-align:center;margin-bottom:8px;color:var(--graphite);
+}
+.lead-capture .lead-sub{
+  text-align:center;font-size:.9rem;color:var(--slate);margin-bottom:32px;line-height:1.6;
+}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--graphite);margin-bottom:8px}
+.form-group input{
+  width:100%;padding:14px 16px;border:1.5px solid var(--mist);border-radius:var(--radius);
+  font-size:1rem;font-family:var(--ff-body);color:var(--graphite);background:var(--ivory);
+  transition:border-color var(--transition);min-height:48px;
+}
+.form-group input:focus{outline:none;border-color:var(--navy);background:#fff}
+.form-group input::placeholder{color:var(--mist)}
+.form-group .error-msg{font-size:.78rem;color:var(--amber);margin-top:4px;display:none}
+.form-group.has-error input{border-color:var(--amber)}
+.form-group.has-error .error-msg{display:block}
+
+.consent{display:flex;align-items:flex-start;gap:10px;margin:24px 0;font-size:.8rem;color:var(--slate);line-height:1.5}
+.consent input[type=checkbox]{
+  margin-top:2px;width:18px;height:18px;accent-color:var(--navy);flex-shrink:0;cursor:pointer;
+}
+.consent a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}
+
+.btn-submit{
+  width:100%;padding:16px 24px;border:none;border-radius:var(--radius);
+  background:var(--navy);color:var(--ivory);font-size:1rem;font-weight:600;
+  cursor:pointer;transition:all var(--transition);font-family:var(--ff-body);
+  min-height:48px;
+}
+.btn-submit:hover{background:var(--navy-deep)}
+.btn-submit:disabled{opacity:.35;cursor:default}
+
+.privacy-note{
+  display:flex;align-items:center;gap:8px;justify-content:center;
+  margin-top:16px;font-size:.78rem;color:var(--slate);
+}
+.privacy-note svg{width:14px;height:14px;fill:var(--slate);opacity:.6}
+
+/* ============================================ */
+/* RESULT SCREEN                                */
+/* ============================================ */
+.result-screen{display:none;animation:fadeUp .45s ease}
+.result-screen.active{display:block}
+
+.result-card{
+  padding:32px 24px;border-radius:var(--radius-lg);margin-bottom:24px;
+  border-left:4px solid transparent;
+}
+.result-card.hot{background:var(--amber-bg);border-left-color:var(--amber)}
+.result-card.warm{background:var(--sage-bg);border-left-color:var(--sage)}
+.result-card.cold{background:var(--info-bg);border-left-color:var(--navy-light)}
+.result-badge{
+  display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.03em;
+  padding:4px 12px;border-radius:4px;margin-bottom:16px;text-transform:uppercase;
+}
+.result-card.hot .result-badge{background:rgba(196,145,60,.12);color:var(--amber)}
+.result-card.warm .result-badge{background:rgba(107,143,113,.12);color:var(--sage)}
+.result-card.cold .result-badge{background:rgba(42,74,120,.12);color:var(--navy-light)}
+.result-card h3{
+  font-family:var(--ff-display);font-size:1.25rem;font-weight:600;
+  margin-bottom:12px;color:var(--graphite);line-height:1.3;
+}
+.result-card p{font-size:.9rem;color:var(--slate);line-height:1.65;margin-bottom:16px}
+.result-card .result-reco{
+  font-size:.85rem;font-weight:600;color:var(--graphite);
+  padding:12px 16px;background:rgba(255,255,255,.6);border-radius:var(--radius);
+  margin-bottom:16px;
+}
+.btn-consult{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 28px;border:none;border-radius:var(--radius);
+  font-size:.95rem;font-weight:600;cursor:pointer;
+  transition:all var(--transition);font-family:var(--ff-body);text-decoration:none;
+  min-height:48px;
+}
+.result-card.hot .btn-consult{background:var(--amber);color:#fff}
+.result-card.hot .btn-consult:hover{background:#b07e30}
+.result-card.warm .btn-consult{background:var(--sage);color:#fff}
+.result-card.warm .btn-consult:hover{background:#5a7d60}
+.result-card.cold .btn-consult{background:var(--navy-light);color:#fff}
+.result-card.cold .btn-consult:hover{background:var(--navy)}
+
+/* WHAT HAPPENS NEXT */
+.next-steps{margin-top:8px}
+.next-steps h4{
+  font-family:var(--ff-display);font-size:1.1rem;font-weight:600;
+  margin-bottom:16px;color:var(--graphite);
+}
+.step{display:flex;gap:16px;margin-bottom:16px}
+.step-num{
+  width:32px;height:32px;border-radius:50%;background:var(--navy);
+  color:var(--ivory);font-size:.75rem;font-weight:700;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.step-text{font-size:.88rem;color:var(--slate);line-height:1.6}
+.step-text strong{color:var(--graphite)}
+
+/* ============================================ */
+/* BENEFITS (Pattern G — Cards Grid)            */
+/* ============================================ */
+.benefits-section{
+  padding:48px 20px;
+  background:var(--ivory);
+}
+.benefits-section h2{
+  font-family:var(--ff-display);
+  font-size:clamp(1.5rem,3vw,2.25rem);
+  font-weight:600;color:var(--graphite);
+  text-align:center;margin-bottom:40px;line-height:1.15;
+}
+.benefits-grid{
+  display:grid;grid-template-columns:1fr;gap:16px;
+}
+.benefit-card{
+  padding:24px;
+  border:1px solid var(--mist);
+  border-radius:var(--radius-lg);
+  background:var(--ivory);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.benefit-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 20px 40px rgba(27,54,93,.08);
+}
+.benefit-icon{
+  width:40px;height:40px;border-radius:8px;
+  background:rgba(27,54,93,.06);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;
+}
+.benefit-icon svg{width:20px;height:20px;fill:var(--navy)}
+.benefit-card h3{
+  font-family:var(--ff-display);font-size:1.1rem;font-weight:600;
+  color:var(--graphite);margin-bottom:8px;line-height:1.3;
+}
+.benefit-card p{font-size:.88rem;color:var(--slate);line-height:1.6}
+
+/* ============================================ */
+/* METRICS (Pattern D — Metric Cards)           */
+/* ============================================ */
+.metrics-section{
+  padding:48px 20px;
+  background:var(--parchment);
+}
+.metrics-section h2{
+  font-family:var(--ff-display);
+  font-size:clamp(1.5rem,3vw,2.25rem);
+  font-weight:600;color:var(--graphite);
+  text-align:center;margin-bottom:40px;line-height:1.15;
+}
+.metrics-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+  text-align:center;
+}
+.metric-card{
+  padding:24px 16px;
+  border-radius:var(--radius-lg);
+  background:var(--ivory);
+}
+.metric-value{
+  font-family:var(--ff-display);
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:700;color:var(--navy);
+  line-height:1.1;margin-bottom:8px;
+}
+.metric-label{
+  font-size:.8rem;color:var(--slate);
+  text-transform:uppercase;letter-spacing:.05em;
+  font-weight:600;
+}
+
+/* ============================================ */
+/* AUTHOR (Pattern B — Split Layout)            */
+/* ============================================ */
+.author-section{
+  padding:48px 20px;
+  background:var(--ivory);
+}
+.split-layout{
+  display:grid;grid-template-columns:1fr;
+  gap:32px;align-items:center;
+  max-width:960px;margin:0 auto;
+}
+.author-photo-wrap{
+  display:flex;justify-content:center;
+}
+.author-photo{
+  width:120px;height:120px;border-radius:50%;
+  background:var(--parchment);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--ff-display);font-size:2.5rem;font-weight:700;color:var(--navy);
+  border:3px solid var(--mist);
+}
+.author-content h3{
+  font-family:var(--ff-display);font-size:1.35rem;font-weight:600;
+  color:var(--graphite);margin-bottom:4px;line-height:1.2;
+}
+.author-title{
+  font-size:.85rem;color:var(--navy);font-weight:600;margin-bottom:16px;
+}
+.author-content p{font-size:.92rem;color:var(--slate);line-height:1.7}
+
+/* ============================================ */
+/* TRUST ITEMS (inside author section)          */
+/* ============================================ */
+.trust-list{
+  display:flex;flex-wrap:wrap;gap:16px;margin-top:24px;
+}
+.trust-item{
+  display:flex;align-items:center;gap:8px;
+  font-size:.82rem;color:var(--slate);
+}
+.trust-item svg{width:16px;height:16px;fill:var(--navy);flex-shrink:0;opacity:.7}
+
+/* ============================================ */
+/* CTA SECTION (dark — navy bg)                 */
+/* ============================================ */
+.cta-section{
+  padding:64px 20px;
+  background:var(--navy);
+  text-align:center;
+}
+.cta-section h2{
+  font-family:var(--ff-display);
+  font-size:clamp(1.5rem,4vw,2.5rem);
+  font-weight:700;color:var(--ivory);
+  margin-bottom:16px;line-height:1.1;
+}
+.cta-section p{
+  font-size:1rem;color:rgba(250,248,245,.75);
+  max-width:480px;margin:0 auto 32px;line-height:1.6;
+}
+.btn-cta-dark{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--ivory);color:var(--navy);
+  padding:16px 32px;border-radius:var(--radius);border:none;
+  font-family:var(--ff-body);font-size:1rem;font-weight:600;
+  cursor:pointer;transition:all var(--transition);text-decoration:none;
+  min-height:48px;
+}
+.btn-cta-dark:hover{background:var(--parchment);transform:translateY(-1px)}
+.btn-cta-dark:active{transform:translateY(0)}
+.btn-cta-dark svg{width:18px;height:18px;fill:var(--navy);transition:transform var(--transition)}
+.btn-cta-dark:hover svg{transform:translateX(3px)}
+
+/* ============================================ */
+/* FOOTER (dark — graphite bg)                  */
+/* ============================================ */
+footer{
+  padding:24px 20px;text-align:center;
+  font-size:.75rem;
+  color:rgba(250,248,245,.5);
+  background:var(--graphite);
+}
+footer a{color:rgba(250,248,245,.5);text-decoration:underline;text-underline-offset:2px}
+footer a:hover{color:var(--ivory)}
+
+/* ============================================ */
+/* EXIT-INTENT POPUP                            */
+/* ============================================ */
+.popup-overlay{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(44,44,44,.6);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:24px;
+}
+.popup-overlay.visible{display:flex}
+.popup{
+  width:100%;max-width:440px;background:#fff;
+  border-radius:var(--radius-lg);padding:40px 32px;
+  box-shadow:var(--shadow-lg);position:relative;
+  animation:popIn .3s ease;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.popup-close{
+  position:absolute;top:16px;right:16px;width:40px;height:40px;
+  border:none;background:var(--parchment);border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--slate);transition:background var(--transition);
+}
+.popup-close:hover{background:var(--mist)}
+.popup h3{
+  font-family:var(--ff-display);font-size:1.25rem;font-weight:600;
+  text-align:center;margin-bottom:8px;color:var(--graphite);
+}
+.popup p{text-align:center;font-size:.88rem;color:var(--slate);margin-bottom:24px;line-height:1.6}
+.popup input{
+  width:100%;padding:14px 16px;border:1.5px solid var(--mist);
+  border-radius:var(--radius);font-size:1rem;font-family:var(--ff-body);
+  margin-bottom:12px;color:var(--graphite);background:var(--ivory);min-height:48px;
+}
+.popup input:focus{outline:none;border-color:var(--navy)}
+.popup .btn-popup{
+  width:100%;padding:16px;border:none;border-radius:var(--radius);
+  background:var(--navy);color:var(--ivory);font-size:.95rem;font-weight:600;
+  cursor:pointer;font-family:var(--ff-body);transition:background var(--transition);
+  min-height:48px;
+}
+.popup .btn-popup:hover{background:var(--navy-deep)}
+.popup .popup-proof{
+  text-align:center;font-size:.78rem;color:var(--slate);margin-top:16px;
+  font-style:italic;opacity:.7;
+}
+.popup .popup-dismiss{
+  display:block;text-align:center;margin-top:12px;font-size:.78rem;
+  color:var(--mist);cursor:pointer;border:none;background:none;
+  font-family:var(--ff-body);transition:color var(--transition);
+}
+.popup .popup-dismiss:hover{color:var(--slate)}
+
+/* ============================================ */
+/* RESPONSIVE                                   */
+/* ============================================ */
+@media(min-width:640px){
+  .benefits-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+}
+
+@media(min-width:768px){
+  .hero{padding:128px 32px}
+  .quiz-section{padding:80px 32px}
+  .benefits-section{padding:80px 32px}
+  .metrics-section{padding:80px 32px}
+  .author-section{padding:80px 32px}
+  .cta-section{padding:96px 32px}
+
+  .container{padding:0 32px}
+  .container-prose{padding:0 32px}
+
+  .split-layout{grid-template-columns:auto 1fr;gap:56px}
+  .metrics-grid{grid-template-columns:repeat(4,1fr);gap:24px}
+  .author-photo{width:160px;height:160px;font-size:3.5rem}
+
+  .hero h1{letter-spacing:-.02em}
+  .quiz-header h2{font-size:1.75rem}
+}
+
+@media(min-width:1024px){
+  .benefits-grid{grid-template-columns:repeat(3,1fr);gap:24px}
+  .benefit-card{padding:32px}
+  .metric-card{padding:32px 24px}
+}
+
+@media(max-width:640px){
+  .hero-trust{gap:16px}
+  .hero-trust-item{font-size:.78rem}
+  .split-layout{text-align:center}
+  .trust-list{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- SKIP LINK -->
+<a href="#quiz" class="sr-only" style="position:absolute;left:-9999px" onfocus="this.style.position='static';this.style.left='0'">Przejdź do analizy</a>
+
+<!-- ===== TOP BAR ===== -->
+<header class="top-bar">
+  <div class="container">
+    <span class="logo">Nowacka <span>&</span> Górnicki</span>
+  </div>
+</header>
+
+<!-- ===== HERO (Pattern A) ===== -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      Bezpłatna analiza · 2 minuty
+    </div>
+    <h1>Sprawdź w 2 minuty jakie masz <em>opcje wyjścia z długów</em></h1>
+    <p class="hero-sub">Bezpłatna, anonimowa analiza Twojej sytuacji. Bez żargonu prawniczego. Bez zobowiązań.</p>
+    <a href="#quiz" class="hero-cta" id="startQuiz">
+      Rozpocznij bezpłatną analizę
+      <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+    </a>
+    <div class="hero-trust">
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        Licencjonowani doradcy
+      </div>
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+        100% anonimowo
+      </div>
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg>
+        Wynik w 2 minuty
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-wrap">
+    <div class="quiz-header">
+      <h2>Twoja anonimowa analiza</h2>
+      <p>Odpowiedz na 5 pytań — zobaczysz jakie masz opcje.</p>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="progressText">Pytanie 1 z 5</span><span id="progressPct">20%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressBar" style="width:20%"></div></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question active" data-q="1" data-type="single">
+      <div class="question-title">Kim jesteś?</div>
+      <div class="options">
+        <div class="option" data-val="jdg"><span class="radio"></span>Prowadzę jednoosobową działalność (JDG)</div>
+        <div class="option" data-val="rolnik"><span class="radio"></span>Jestem rolnikiem</div>
+        <div class="option" data-val="spolka"><span class="radio"></span>Prowadzę spółkę</div>
+        <div class="option" data-val="prywatna"><span class="radio"></span>Nie prowadzę firmy (osoba prywatna)</div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-next" id="next1">Dalej &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question" data-q="2" data-type="single">
+      <div class="question-title">Jaka jest przybliżona kwota Twoich długów?</div>
+      <div class="options">
+        <div class="option" data-val="do50k"><span class="radio"></span>Do 50 000 zł</div>
+        <div class="option" data-val="50k-200k"><span class="radio"></span>50 000 – 200 000 zł</div>
+        <div class="option" data-val="200k-500k"><span class="radio"></span>200 000 – 500 000 zł</div>
+        <div class="option" data-val="pow500k"><span class="radio"></span>Powyżej 500 000 zł</div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-back" onclick="goBack()">&larr; Wróć</button>
+        <button class="btn-next" id="next2">Dalej &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question" data-q="3" data-type="multi">
+      <div class="question-title">Komu jesteś winien? <span style="font-weight:400;font-size:.85rem;color:var(--slate)">(możesz zaznaczyć kilka)</span></div>
+      <div class="options">
+        <div class="option" data-val="bank"><span class="check"></span>Bank (kredyty, pożyczki)</div>
+        <div class="option" data-val="zus"><span class="check"></span>ZUS</div>
+        <div class="option" data-val="us"><span class="check"></span>Urząd Skarbowy</div>
+        <div class="option" data-val="leasing"><span class="check"></span>Firmy leasingowe</div>
+        <div class="option" data-val="dostawcy"><span class="check"></span>Dostawcy / kontrahenci</div>
+        <div class="option" data-val="inne"><span class="check"></span>Inne</div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-back" onclick="goBack()">&larr; Wróć</button>
+        <button class="btn-next" id="next3">Dalej &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question" data-q="4" data-type="single">
+      <div class="question-title">Czy masz aktywne postępowanie egzekucyjne (komornik)?</div>
+      <div class="options">
+        <div class="option" data-val="tak"><span class="radio"></span>Tak, komornik już działa</div>
+        <div class="option" data-val="wezwanie"><span class="radio"></span>Dostałem wezwanie, ale jeszcze nie komornik</div>
+        <div class="option" data-val="upomnienia"><span class="radio"></span>Na razie tylko upomnienia</div>
+        <div class="option" data-val="nie_wiem"><span class="radio"></span>Nie wiem</div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-back" onclick="goBack()">&larr; Wróć</button>
+        <button class="btn-next" id="next4">Dalej &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question" data-q="5" data-type="multi">
+      <div class="question-title">Co chcesz ochronić? <span style="font-weight:400;font-size:.85rem;color:var(--slate)">(możesz zaznaczyć kilka)</span></div>
+      <div class="options">
+        <div class="option" data-val="dom"><span class="check"></span>Mieszkanie / dom</div>
+        <div class="option" data-val="ziemia"><span class="check"></span>Ziemię rolną</div>
+        <div class="option" data-val="maszyny"><span class="check"></span>Maszyny / ciągnik / pojazdy</div>
+        <div class="option" data-val="firma"><span class="check"></span>Firmę (chcę dalej działać)</div>
+        <div class="option" data-val="wynagrodzenie"><span class="check"></span>Wynagrodzenie / emeryturę</div>
+        <div class="option" data-val="inne"><span class="check"></span>Inne</div>
+      </div>
+      <div class="quiz-nav">
+        <button class="btn-back" onclick="goBack()">&larr; Wróć</button>
+        <button class="btn-next" id="next5">Zobacz wynik &rarr;</button>
+      </div>
+    </div>
+
+    <!-- LEAD CAPTURE -->
+    <div class="lead-capture" id="leadCapture">
+      <div class="lead-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+      </div>
+      <h2>Twoja analiza jest gotowa</h2>
+      <p class="lead-sub">Podaj dane kontaktowe, a wyślemy Ci spersonalizowany raport z oceną sytuacji i możliwymi ścieżkami działania.</p>
+
+      <form id="leadForm" onsubmit="return handleSubmit(event)">
+        <div class="form-group">
+          <label for="fname">Imię</label>
+          <input type="text" id="fname" placeholder="np. Jan" autocomplete="given-name" required>
+          <div class="error-msg">Podaj swoje imię</div>
+        </div>
+        <div class="form-group">
+          <label for="femail">Adres e-mail</label>
+          <input type="email" id="femail" placeholder="np. jan@gmail.com" autocomplete="email" required>
+          <div class="error-msg">Podaj prawidłowy adres e-mail</div>
+        </div>
+        <div class="form-group">
+          <label for="fphone">Telefon</label>
+          <input type="tel" id="fphone" placeholder="np. 600 100 200" autocomplete="tel">
+          <div class="error-msg">Podaj numer telefonu</div>
+        </div>
+        <div class="consent">
+          <input type="checkbox" id="consent" required>
+          <label for="consent">Zgadzam się na przetwarzanie moich danych osobowych w celu przygotowania analizy. <a href="#" target="_blank">Polityka prywatności</a></label>
+        </div>
+        <button type="submit" class="btn-submit">Wyślij mi raport</button>
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          Twoje dane są poufne. Nie udostępniamy ich nikomu.
+        </div>
+      </form>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-screen" id="resultScreen">
+      <div class="result-card" id="resultCard">
+        <div class="result-badge" id="resultBadge"></div>
+        <h3 id="resultTitle"></h3>
+        <p id="resultText"></p>
+        <div class="result-reco" id="resultReco"></div>
+        <a href="#" class="btn-consult" id="resultCTA"></a>
+      </div>
+      <div class="next-steps">
+        <h4>Co teraz się wydarzy:</h4>
+        <div class="step"><div class="step-num">1</div><div class="step-text"><strong>W ciągu 2 minut</strong> otrzymasz email z analizą Twojej sytuacji.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Przez 3 tygodnie</strong> dostaniesz 5 maili z konkretnymi krokami — bez presji.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Gdy będziesz gotowy</strong> — umów się na bezpłatną 15-minutową rozmowę z doradcą.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BENEFITS (Pattern G) ===== -->
+<section class="benefits-section">
+  <div class="container">
+    <h2 class="reveal">Dlaczego warto zacząć od analizy</h2>
+    <div class="benefits-grid reveal-stagger">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <h3>Anonimowa i bezpłatna</h3>
+        <p>Nikt nie dowie się o Twojej analizie. Zero zobowiązań, zero kosztów.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg>
+        </div>
+        <h3>Wynik w 2 minuty</h3>
+        <p>5 prostych pytań — bez żargonu prawniczego. Od razu wiesz na czym stoisz.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zm-3 4h4v2h-4v-2zm6 4H8v-2h8v2z"/></svg>
+        </div>
+        <h3>Spersonalizowany raport</h3>
+        <p>Dostaniesz konkretną ocenę sytuacji i możliwe ścieżki działania na email.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+        </div>
+        <h3>Bez presji</h3>
+        <p>Nikt nie będzie Ci dzwonić bez zaproszenia. Sam decydujesz o kolejnym kroku.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        </div>
+        <h3>Dostęp do specjalisty</h3>
+        <p>Gdy będziesz gotowy — bezpłatna 15-minutowa rozmowa z doradcą restrukturyzacyjnym.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== METRICS (Pattern D) ===== -->
+<section class="metrics-section">
+  <div class="container">
+    <h2 class="reveal">Liczby mówią za nas</h2>
+    <div class="metrics-grid reveal-stagger">
+      <div class="metric-card reveal">
+        <div class="metric-value" data-target="1000" data-suffix="+">0</div>
+        <div class="metric-label">przeprowadzonych spraw</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-value" data-target="97" data-suffix="%">0</div>
+        <div class="metric-label">skuteczności</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-value" data-target="300" data-suffix=" mln zł" data-is-text="true">0</div>
+        <div class="metric-label">umorzonych długów</div>
+      </div>
+      <div class="metric-card reveal">
+        <div class="metric-value" data-target="12" data-suffix=" lat">0</div>
+        <div class="metric-label">doświadczenia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AUTHOR (Pattern B) ===== -->
+<section class="author-section">
+  <div class="container">
+    <div class="split-layout reveal">
+      <div class="author-photo-wrap">
+        <div class="author-photo">KN</div>
+      </div>
+      <div class="author-content">
+        <h3>Karolina Nowacka</h3>
+        <div class="author-title">Doradca restrukturyzacyjny · Radca prawny</div>
+        <p>Specjalizuję się w ochronie majątku osób zadłużonych — rolników, właścicieli firm i osób prywatnych. Chronię to, co Twoje. Mówimy prostym językiem, bo wiem że w trudnej sytuacji nikt nie potrzebuje żargonu.</p>
+        <div class="trust-list">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Licencjonowany doradca
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Jasne warunki współpracy
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Odpowiedź w 2h
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA (dark section) ===== -->
+<section class="cta-section">
+  <div class="container-prose reveal">
+    <h2>Gotowy na pierwszy krok?</h2>
+    <p>Bezpłatna, anonimowa analiza — 2 minuty i wiesz na czym stoisz.</p>
+    <a href="#quiz" class="btn-cta-dark" id="ctaBottom">
+      Rozpocznij analizę
+      <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  &copy; 2026 Kancelaria Nowacka & Górnicki · <a href="#">Polityka prywatności</a> · <a href="#">Regulamin</a>
+</footer>
+
+<!-- ===== EXIT-INTENT POPUP ===== -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup">
+    <button class="popup-close" onclick="closePopup()" aria-label="Zamknij">&times;</button>
+    <h3>Zanim wyjdziesz — weź to ze sobą</h3>
+    <p>Bezpłatna analiza Twojej sytuacji czeka. 2 minuty, zero zobowiązań.</p>
+    <input type="email" id="popupEmail" placeholder="Twój najlepszy e-mail" aria-label="Adres e-mail">
+    <button class="btn-popup" onclick="submitPopup()">Tak, wyślij mi analizę</button>
+    <div class="popup-proof">„Najlepsza decyzja jaką podjęłam" — Zofia z Lublina</div>
+    <button class="popup-dismiss" onclick="closePopup()">Nie, dziękuję</button>
+  </div>
+</div>
+
+<script>
+// ============================================
+// QUIZ ENGINE
+// ============================================
+const answers = {};
+let current = 1;
+const totalQ = 5;
+
+// Option click handlers
+document.querySelectorAll('.question').forEach(q => {
+  const type = q.dataset.type;
+  q.querySelectorAll('.option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const qNum = parseInt(q.dataset.q);
+      if (type === 'single') {
+        q.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        opt.classList.toggle('selected');
+        answers[qNum] = opt.dataset.val;
+      } else {
+        opt.classList.toggle('selected');
+        answers[qNum] = Array.from(q.querySelectorAll('.option.selected')).map(o => o.dataset.val);
+      }
+      updateNextBtn(qNum);
+    });
+  });
+});
+
+function updateNextBtn(qNum) {
+  const btn = document.getElementById('next' + qNum);
+  if (!btn) return;
+  const q = document.querySelector(`.question[data-q="${qNum}"]`);
+  const selected = q.querySelectorAll('.option.selected');
+  btn.classList.toggle('enabled', selected.length > 0);
+}
+
+// Next buttons
+for (let i = 1; i <= totalQ; i++) {
+  const btn = document.getElementById('next' + i);
+  if (btn) {
+    btn.addEventListener('click', () => {
+      if (!btn.classList.contains('enabled')) return;
+      if (i < totalQ) {
+        goTo(i + 1);
+      } else {
+        showLeadCapture();
+      }
+    });
+  }
+}
+
+function goTo(n) {
+  document.querySelectorAll('.question').forEach(q => q.classList.remove('active'));
+  const target = document.querySelector(`.question[data-q="${n}"]`);
+  if (target) { target.classList.add('active'); current = n; }
+  updateProgress(n);
+  updateNextBtn(n);
+}
+
+function goBack() {
+  if (current > 1) goTo(current - 1);
+}
+
+function updateProgress(n) {
+  const pct = Math.round((n / totalQ) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Pytanie ${n} z ${totalQ}`;
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+function showLeadCapture() {
+  document.querySelectorAll('.question').forEach(q => q.classList.remove('active'));
+  document.querySelector('.progress-wrap').style.display = 'none';
+  document.querySelector('.quiz-header').innerHTML = '<h2>Ostatni krok</h2><p>Podaj dane — wyślemy Ci wynik analizy.</p>';
+  document.getElementById('leadCapture').classList.add('active');
+  document.getElementById('leadCapture').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ============================================
+// FORM SUBMIT
+// ============================================
+function handleSubmit(e) {
+  e.preventDefault();
+  let valid = true;
+  const name = document.getElementById('fname');
+  const email = document.getElementById('femail');
+  const consent = document.getElementById('consent');
+
+  // Reset
+  document.querySelectorAll('.form-group').forEach(g => g.classList.remove('has-error'));
+
+  if (!name.value.trim()) { name.closest('.form-group').classList.add('has-error'); valid = false; }
+  if (!email.value.trim() || !email.value.includes('@')) { email.closest('.form-group').classList.add('has-error'); valid = false; }
+  if (!consent.checked) { valid = false; }
+
+  if (!valid) return false;
+
+  // Collect all data
+  const leadData = {
+    name: name.value,
+    email: email.value,
+    phone: document.getElementById('fphone').value,
+    answers: answers,
+    timestamp: new Date().toISOString()
+  };
+
+  console.log('LEAD DATA:', leadData);
+  // Here: send to Mailerlite / webhook / etc.
+
+  showResult();
+  return false;
+}
+
+// ============================================
+// RESULT LOGIC
+// ============================================
+function showResult() {
+  document.getElementById('leadCapture').classList.remove('active');
+  document.querySelector('.quiz-header').style.display = 'none';
+
+  const card = document.getElementById('resultCard');
+  const badge = document.getElementById('resultBadge');
+  const title = document.getElementById('resultTitle');
+  const text = document.getElementById('resultText');
+  const reco = document.getElementById('resultReco');
+  const cta = document.getElementById('resultCTA');
+
+  // Determine temperature
+  const hasKomornik = answers[4] === 'tak';
+  const highDebt = ['200k-500k','pow500k'].includes(answers[2]);
+  const mediumDebt = answers[2] === '50k-200k';
+  const lowDebt = answers[2] === 'do50k';
+  const hasWezwanie = answers[4] === 'wezwanie';
+
+  let temp;
+  if (hasKomornik || (highDebt && hasWezwanie)) {
+    temp = 'hot';
+  } else if (mediumDebt || hasWezwanie || highDebt) {
+    temp = 'warm';
+  } else {
+    temp = 'cold';
+  }
+
+  card.className = 'result-card ' + temp;
+
+  if (temp === 'hot') {
+    badge.textContent = 'Wymaga szybkiego działania';
+    title.textContent = 'Twoja sytuacja wymaga szybkiego działania.';
+    text.textContent = 'Na podstawie Twoich odpowiedzi widzimy, że każdy tydzień zwłoki może oznaczać utratę majątku. Im szybciej zaczniesz — tym więcej uda się ochronić.';
+    reco.textContent = 'Rekomendacja: Bezpłatna konsultacja z doradcą restrukturyzacyjnym w ciągu 48h.';
+    cta.textContent = 'Umów bezpłatną konsultację — 15 minut';
+    cta.href = '#';
+  } else if (temp === 'warm') {
+    badge.textContent = 'Masz jeszcze czas';
+    title.textContent = 'Masz jeszcze czas, ale nie za dużo.';
+    text.textContent = 'Twoja sytuacja kwalifikuje się do restrukturyzacji. Im wcześniej zaczniesz, tym więcej zachowasz. Wysłaliśmy Ci raport na podany email.';
+    reco.textContent = 'Rekomendacja: Przeczytaj raport emailowy — pokażemy Ci krok po kroku co robić.';
+    cta.textContent = 'Sprawdź skrzynkę email';
+    cta.href = '#';
+  } else {
+    badge.textContent = 'Sytuacja pod kontrolą';
+    title.textContent = 'Twoja sytuacja nie jest jeszcze krytyczna.';
+    text.textContent = 'Warto się jednak przygotować. Wyślemy Ci materiały edukacyjne — co robić, jeśli sytuacja się pogorszy.';
+    reco.textContent = 'Rekomendacja: Przeczytaj materiały które wysłaliśmy na Twojego maila.';
+    cta.textContent = 'Sprawdź skrzynkę email';
+    cta.href = '#';
+  }
+
+  document.getElementById('resultScreen').classList.add('active');
+  document.getElementById('resultScreen').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ============================================
+// SMOOTH SCROLL
+// ============================================
+document.getElementById('startQuiz').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+});
+document.getElementById('ctaBottom').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+});
+
+// ============================================
+// EXIT-INTENT POPUP
+// ============================================
+let popupShown = false;
+let quizStarted = false;
+
+document.querySelectorAll('.option').forEach(o => {
+  o.addEventListener('click', () => { quizStarted = true; });
+});
+
+document.addEventListener('mouseout', function(e) {
+  if (e.clientY < 5 && !popupShown && !quizStarted && !document.getElementById('resultScreen').classList.contains('active')) {
+    document.getElementById('popupOverlay').classList.add('visible');
+    popupShown = true;
+  }
+});
+
+document.getElementById('popupOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closePopup();
+});
+
+function closePopup() {
+  document.getElementById('popupOverlay').classList.remove('visible');
+}
+
+function submitPopup() {
+  const email = document.getElementById('popupEmail').value;
+  if (email && email.includes('@')) {
+    console.log('POPUP LEAD:', email);
+    closePopup();
+    document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// Ensure first next button state
+updateNextBtn(1);
+
+// ============================================
+// SCROLL REVEAL (IntersectionObserver)
+// ============================================
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('revealed');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ============================================
+// METRIC COUNT-UP
+// ============================================
+const metricObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const duration = 600;
+      const startTime = performance.now();
+
+      function animate(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+        const current = Math.round(target * eased);
+        el.textContent = current.toLocaleString('pl-PL') + suffix;
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        }
+      }
+      requestAnimationFrame(animate);
+      metricObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.metric-value[data-target]').forEach(el => metricObserver.observe(el));
+</script>
+</body>
+</html>
